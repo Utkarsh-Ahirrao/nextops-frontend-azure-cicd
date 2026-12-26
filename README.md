@@ -238,11 +238,3 @@ sudo -n nginx -t && sudo -n systemctl reload nginx
 - Add HTTPS with a domain and certificate
 
 ---
-
-## 🎬 Result
-
-After a successful run, the **NextOps** app is served by Nginx on the Azure VM: a thermal power plant digital twin dashboard ⚡
-
-![NextOps dashboard demo](assets/nextops-demo.gif)
-
-▶️ [Watch the full quality video](assets/nextops-demo.mp4)
