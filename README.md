@@ -18,6 +18,7 @@
 7. [How to Run](#%EF%B8%8F-how-to-run)
 8. [Troubleshooting](#-troubleshooting)
 9. [Future Improvements](#-future-improvements)
+10. [Result](#-result)
 
 ---
 
@@ -225,3 +226,13 @@ sudo -n nginx -t && sudo -n systemctl reload nginx
 - Add lint and test steps
 - Use a `deployment` job with an **Environment** and manual approval
 - Add HTTPS with a domain and certificate
+
+---
+
+## 🎬 Result
+
+After a successful run, the **NextOps** app is served by Nginx on the Azure VM: a thermal power plant digital twin dashboard ⚡
+
+![NextOps dashboard demo](assets/nextops-demo.gif)
+
+▶️ [Watch the full quality video](assets/nextops-demo.mp4)
