@@ -1,0 +1,65 @@
+trigger: none
+
+pool : JamesBond007
+
+stages:
+  - stage: Applicationpipeline
+    displayName: "Application CI Pipeline"
+    jobs:
+      - job: Applicationpipeline
+        displayName: "Application CI Pipeline"
+        steps:
+          - task: UseNode@1
+            inputs:
+              versionSource: 'spec'
+              version: '22.x'
+
+          - task: Npm@1
+            inputs:
+              command: 'install'
+
+          - task: Npm@1
+            inputs:
+              command: 'custom'
+              customCommand: 'run build'
+
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: '$(Build.SourcesDirectory)/dist'
+              artifact: 'nextops-frontend'
+              publishLocation: 'pipeline'
+
+  - stage: CD
+    displayName: "Application CD Pipeline"
+    dependsOn: Applicationpipeline
+    jobs:
+      - job: Deployment
+        displayName: "Deploy Application to Azure VM"
+        steps:
+          - task: DownloadPipelineArtifact@2
+            inputs:
+              buildType: 'current'
+              artifactName: 'nextops-frontend'
+              targetPath: '$(Pipeline.Workspace)/nextops-frontend'
+          
+          - task: SSH@0
+            inputs:
+              sshEndpoint: 'NextOps-VM-SSH'
+              runOptions: 'inline'
+              inline: 'sudo -n chown -R "$(whoami)":"$(id -gn)" /var/www/html'
+              readyTimeout: '20000'
+          - task: CopyFilesOverSSH@0
+            inputs:
+              sshEndpoint: 'NextOps-VM-SSH'
+              sourceFolder: '$(Pipeline.Workspace)/nextops-frontend'
+              contents: '**'
+              targetFolder: '/var/www/html'
+              readyTimeout: '20000'
+
+          - task: SSH@0
+            inputs:
+              sshEndpoint: 'NextOps-VM-SSH'
+              runOptions: 'inline'
+              inline: 'sudo -n nginx -t && sudo -n systemctl reload nginx'
+              readyTimeout: '20000'
+              failOnStdErr: false
