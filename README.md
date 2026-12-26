@@ -8,6 +8,16 @@
 
 ---
 
+## 🎬 Result
+
+After a successful run, the **NextOps** app is served by Nginx on the Azure VM: a thermal power plant digital twin dashboard ⚡
+
+![NextOps dashboard demo](assets/nextops-demo.gif)
+
+▶️ [Watch the full quality video](assets/nextops-demo.mp4)
+
+---
+
 ## 📌 Table of Contents
 1. [The Flow](#-the-flow)
 2. [Key Concepts](#-key-concepts)
